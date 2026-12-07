@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-build="20261207135120">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BALF atlas · Granzyme B and airway epithelium</title>
+<link rel="stylesheet" href="assets/style.css?v=b7b9e06e">
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Granzyme B <span>and the airway epithelium</span></a>
+<nav><a href="index.html">Overview</a><a href="atlas.html" aria-current="page">BALF atlas</a><a href="ali.html">GzmB response</a><a href="profiles.html">Disease profiles</a><a href="reproducibility.html">Reproducibility</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>BALF single-cell atlas</h1>
+<p class="lede">Bronchoalveolar lavage (BAL) samples cells from the airway and alveolar lumen.
+We re-analysed five public BAL single-cell RNA-seq datasets to find which cells there express
+granzyme B, in which diseases, and how often they do so without perforin.</p>
+<div class="stats"><div class="stat"><span class="stat-n">362,237</span><span class="stat-l">cells after quality control</span></div><div class="stat"><span class="stat-n">46,518</span><span class="stat-l">GZMB+ cells</span></div><div class="stat"><span class="stat-n">5</span><span class="stat-l">public datasets</span></div></div>
+<p>A cell is GZMB+ (or PRF1+) when its log-normalised expression, the natural log of
+1&nbsp;+&nbsp;counts per 10,000, is above 1: about 1.7 counts per 10,000 in that cell. This is a
+per-cell expression level, not a fold change between conditions. All five datasets are normalised
+this way from their raw counts. Cell-type labels come from each source study.</p>
+
+<h2>Datasets</h2>
+<div class="table-wrap"><table class="static"><thead><tr><th>GEO</th><th>Label in figures</th><th>Cells in the dataset</th><th>Conditions</th><th class="n">Cells</th><th class="n">GZMB+</th><th class="n">% GZMB+</th></tr></thead><tbody><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>Multi-ILD BALF</td><td>All BAL cells; cell types from the source study</td><td>HP, IPF, NSIP, PPFE, SR-ILD, Sarcoidosis, Silicosis</td><td class="n">92,271</td><td class="n">4,066</td><td class="n">4.4</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271789">GSE271789</a></td><td>IPF &amp; HP BALF</td><td>All BAL cells; cell types from the source study</td><td>Fibrotic HP, IPF, Non-Fibrotic HP</td><td class="n">88,338</td><td class="n">9,683</td><td class="n">11.0</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252465">GSE252465</a></td><td>IPF severity BALF</td><td>BAL cells; the source object&#x27;s numbered subclusters, no cell-type names</td><td>Advanced-IPF, Control, Early-IPF</td><td class="n">48,133</td><td class="n">934</td><td class="n">1.9</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297584">GSE297584</a></td><td>Asthma BALF T cells</td><td>CD4 and CD8 T cells only</td><td>AA, HC</td><td class="n">78,554</td><td class="n">21,092</td><td class="n">26.9</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE181710">GSE181710</a></td><td>Asthma BALF CD4 T cells</td><td>CD4 T cells only, resting and stimulated (separate GEO files)</td><td>MA, SA</td><td class="n">54,941</td><td class="n">10,743</td><td class="n">19.6</td></tr><tr><td><strong>Total</strong></td><td></td><td></td><td></td><td class="n"><strong>362,237</strong></td><td class="n"><strong>46,518</strong></td><td class="n"><strong>12.8</strong></td></tr></tbody></table></div>
+<p class="small">The two asthma datasets contain only T cells, so their GZMB+ percentages are
+not comparable with the three whole-lavage datasets.</p>
+<details><summary>By condition</summary>
+<div class="table-wrap"><table class="static"><thead><tr><th>GEO</th><th>Condition</th><th class="n">Cells</th><th class="n">GZMB+</th><th class="n">% GZMB+</th></tr></thead><tbody><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>HP</td><td class="n">10,366</td><td class="n">1,996</td><td class="n">19.3</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>IPF</td><td class="n">42,394</td><td class="n">1,175</td><td class="n">2.8</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>NSIP</td><td class="n">7,966</td><td class="n">104</td><td class="n">1.3</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>PPFE</td><td class="n">1,861</td><td class="n">126</td><td class="n">6.8</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>SR-ILD</td><td class="n">6,295</td><td class="n">91</td><td class="n">1.4</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>Sarcoidosis</td><td class="n">18,810</td><td class="n">518</td><td class="n">2.8</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296682">GSE296682</a></td><td>Silicosis</td><td class="n">4,579</td><td class="n">56</td><td class="n">1.2</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271789">GSE271789</a></td><td>Fibrotic HP</td><td class="n">25,859</td><td class="n">3,386</td><td class="n">13.1</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271789">GSE271789</a></td><td>IPF</td><td class="n">47,781</td><td class="n">1,554</td><td class="n">3.2</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271789">GSE271789</a></td><td>Non-Fibrotic HP</td><td class="n">14,698</td><td class="n">4,743</td><td class="n">32.3</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252465">GSE252465</a></td><td>Advanced-IPF</td><td class="n">25,561</td><td class="n">225</td><td class="n">0.9</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252465">GSE252465</a></td><td>Control</td><td class="n">17,587</td><td class="n">612</td><td class="n">3.5</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252465">GSE252465</a></td><td>Early-IPF</td><td class="n">4,985</td><td class="n">97</td><td class="n">1.9</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297584">GSE297584</a></td><td>AA</td><td class="n">36,633</td><td class="n">11,106</td><td class="n">30.3</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297584">GSE297584</a></td><td>HC</td><td class="n">41,921</td><td class="n">9,986</td><td class="n">23.8</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE181710">GSE181710</a></td><td>MA</td><td class="n">31,514</td><td class="n">5,487</td><td class="n">17.4</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE181710">GSE181710</a></td><td>SA</td><td class="n">23,427</td><td class="n">5,256</td><td class="n">22.4</td></tr></tbody></table></div>
+</details>
+
+
+<h2>GZMB and related genes across datasets</h2>
+<p>Choose a dataset and a gene. The UMAP shows each cell; the heatmap shows the share of cells
+above the expression gate in each cell type and condition. Click a row, a column or a heatmap
+cell to pick out those cells on the UMAP.</p>
+<div class="av" id="atlas-viewer" data-meta="{&quot;datasets&quot;: [{&quot;id&quot;: &quot;GSE296682&quot;, &quot;label&quot;: &quot;Multi-ILD BALF&quot;, &quot;contents&quot;: &quot;All BAL cells; cell types from the source study&quot;}, {&quot;id&quot;: &quot;GSE271789&quot;, &quot;label&quot;: &quot;IPF &amp; HP BALF&quot;, &quot;contents&quot;: &quot;All BAL cells; cell types from the source study&quot;}, {&quot;id&quot;: &quot;GSE252465&quot;, &quot;label&quot;: &quot;IPF severity BALF&quot;, &quot;contents&quot;: &quot;BAL cells; the source object&#x27;s numbered subclusters, no cell-type names&quot;}, {&quot;id&quot;: &quot;GSE297584&quot;, &quot;label&quot;: &quot;Asthma BALF T cells&quot;, &quot;contents&quot;: &quot;CD4 and CD8 T cells only&quot;}, {&quot;id&quot;: &quot;GSE181710&quot;, &quot;label&quot;: &quot;Asthma BALF CD4 T cells&quot;, &quot;contents&quot;: &quot;CD4 T cells only, resting and stimulated (separate GEO files)&quot;}], &quot;geneGroups&quot;: [{&quot;label&quot;: &quot;Granzyme B&quot;, &quot;genes&quot;: [{&quot;id&quot;: &quot;GZMB&quot;, &quot;label&quot;: &quot;GZMB&quot;}]}, {&quot;label&quot;: &quot;Co-expression&quot;, &quot;genes&quot;: [{&quot;id&quot;: &quot;GZMB_PRF1&quot;, &quot;label&quot;: &quot;GZMB / PRF1 state&quot;}]}, {&quot;label&quot;: &quot;Other granzymes&quot;, &quot;genes&quot;: [{&quot;id&quot;: &quot;GZMA&quot;, &quot;label&quot;: &quot;GZMA \u00b7 STRING 0.918&quot;}, {&quot;id&quot;: &quot;GZMH&quot;, &quot;label&quot;: &quot;GZMH \u00b7 STRING 0.872&quot;}, {&quot;id&quot;: &quot;GZMK&quot;, &quot;label&quot;: &quot;GZMK \u00b7 STRING 0.642&quot;}, {&quot;id&quot;: &quot;GZMM&quot;, &quot;label&quot;: &quot;GZMM \u00b7 STRING 0.890&quot;}]}, {&quot;label&quot;: &quot;Cytotoxic-cell partners (STRING: co-expression)&quot;, &quot;genes&quot;: [{&quot;id&quot;: &quot;PRF1&quot;, &quot;label&quot;: &quot;PRF1 \u00b7 STRING 0.997&quot;}, {&quot;id&quot;: &quot;GNLY&quot;, &quot;label&quot;: &quot;GNLY \u00b7 STRING 0.984&quot;}, {&quot;id&quot;: &quot;CD8A&quot;, &quot;label&quot;: &quot;CD8A \u00b7 STRING 0.959&quot;}, {&quot;id&quot;: &quot;NKG7&quot;, &quot;label&quot;: &quot;NKG7 \u00b7 STRING 0.954&quot;}]}, {&quot;label&quot;: &quot;GzmB substrates (STRING: pathways, experiments)&quot;, &quot;genes&quot;: [{&quot;id&quot;: &quot;CASP3&quot;, &quot;label&quot;: &quot;CASP3 \u00b7 STRING 0.994&quot;}, {&quot;id&quot;: &quot;CASP8&quot;, &quot;label&quot;: &quot;CASP8 \u00b7 STRING 0.971&quot;}, {&quot;id&quot;: &quot;BID&quot;, &quot;label&quot;: &quot;BID \u00b7 STRING 0.968&quot;}, {&quot;id&quot;: &quot;DFFA&quot;, &quot;label&quot;: &quot;DFFA \u00b7 STRING 0.966&quot;}, {&quot;id&quot;: &quot;CASP7&quot;, &quot;label&quot;: &quot;CASP7 \u00b7 STRING 0.961&quot;}, {&quot;id&quot;: &quot;LMNA&quot;, &quot;label&quot;: &quot;LMNA \u00b7 STRING 0.953&quot;}]}], &quot;available&quot;: {&quot;GSE296682&quot;: [&quot;GZMB&quot;, &quot;GZMA&quot;, &quot;GZMH&quot;, &quot;GZMK&quot;, &quot;GZMM&quot;, &quot;PRF1&quot;, &quot;GNLY&quot;, &quot;CD8A&quot;, &quot;NKG7&quot;, &quot;CASP3&quot;, &quot;CASP8&quot;, &quot;BID&quot;, &quot;DFFA&quot;, &quot;CASP7&quot;, &quot;LMNA&quot;, &quot;GZMB_PRF1&quot;], &quot;GSE271789&quot;: [&quot;GZMB&quot;, &quot;GZMA&quot;, &quot;GZMH&quot;, &quot;GZMK&quot;, &quot;GZMM&quot;, &quot;PRF1&quot;, &quot;GNLY&quot;, &quot;CD8A&quot;, &quot;NKG7&quot;, &quot;CASP3&quot;, &quot;CASP8&quot;, &quot;BID&quot;, &quot;DFFA&quot;, &quot;CASP7&quot;, &quot;LMNA&quot;, &quot;GZMB_PRF1&quot;], &quot;GSE252465&quot;: [&quot;GZMB&quot;, &quot;GZMA&quot;, &quot;GZMH&quot;, &quot;GZMK&quot;, &quot;GZMM&quot;, &quot;PRF1&quot;, &quot;GNLY&quot;, &quot;CD8A&quot;, &quot;NKG7&quot;, &quot;CASP3&quot;, &quot;CASP8&quot;, &quot;BID&quot;, &quot;DFFA&quot;, &quot;CASP7&quot;, &quot;LMNA&quot;, &quot;GZMB_PRF1&quot;], &quot;GSE297584&quot;: [&quot;GZMB&quot;, &quot;GZMA&quot;, &quot;GZMH&quot;, &quot;GZMK&quot;, &quot;GZMM&quot;, &quot;PRF1&quot;, &quot;GNLY&quot;, &quot;CD8A&quot;, &quot;NKG7&quot;, &quot;CASP3&quot;, &quot;CASP8&quot;, &quot;BID&quot;, &quot;DFFA&quot;, &quot;CASP7&quot;, &quot;LMNA&quot;, &quot;GZMB_PRF1&quot;], &quot;GSE181710&quot;: [&quot;GZMB&quot;, &quot;GZMA&quot;, &quot;GZMH&quot;, &quot;GZMK&quot;, &quot;GZMM&quot;, &quot;PRF1&quot;, &quot;GNLY&quot;, &quot;CD8A&quot;, &quot;NKG7&quot;, &quot;CASP3&quot;, &quot;CASP8&quot;, &quot;BID&quot;, &quot;DFFA&quot;, &quot;CASP7&quot;, &quot;LMNA&quot;, &quot;GZMB_PRF1&quot;]}, &quot;thresh&quot;: 1.0, &quot;minCells&quot;: 50, &quot;vmax&quot;: 5.0}">
+  <div class="tabs av-tabs" role="tablist" aria-label="Dataset"></div>
+  <div class="av-controls">
+    <label class="av-field">Gene <select class="av-gene"></select></label>
+    <div class="av-field" role="group" aria-label="Colour UMAP by">
+      <span>Colour UMAP by</span>
+      <div class="av-seg">
+        <button type="button" data-color="gene" aria-pressed="true">Gene</button>
+        <button type="button" data-color="ct" aria-pressed="false">Cell type</button>
+        <button type="button" data-color="cond" aria-pressed="false">Condition</button>
+      </div>
+    </div>  </div>
+  <p class="av-gene-note small"></p>
+  <p class="av-summary" aria-live="polite"></p>
+  <div class="av-grid">
+    <section class="av-umap" aria-label="UMAP">
+      <div class="av-panels"></div>
+      <div class="av-legend"></div>
+    </section>
+    <section class="av-heat" aria-label="Heatmap">
+      <p class="av-heat-title"></p>
+      <div class="av-heat-scroll"><div class="av-heat-grid" role="grid"></div></div>
+      <div class="av-heat-legend"></div>
+      <p class="small">Blank (–): fewer than 50 cells in that group. Rows are
+      ordered by the mean % across conditions. Click a cell type's name to pick out its cells; the
+      line above the UMAP then gives its total across conditions.</p>
+    </section>
+  </div>
+  <div class="av-tip" role="tooltip" hidden></div>
+  <noscript><p>The viewer needs JavaScript; the static overview figure below shows GZMB.</p></noscript>
+</div>
+<p class="small">Gene menu: the number after each gene is its STRING v12.5 combined score with
+GZMB (human). The cytotoxic-cell genes are linked to GZMB mainly by co-expression; the substrates
+by curated pathways and experiments. A substrate's mRNA shows which cells make the protein, not
+whether granzyme B cleaved it.</p>
+<p class="small"><strong>GZMB / PRF1 state.</strong> Perforin forms the pore through which
+granzyme B enters a target cell, so cells that express GZMB but not PRF1 are candidates for
+releasing granzyme B that acts outside cells. Each cell is GZMB+ or PRF1+ when that gene's
+log-normalised expression is above 1. Single-cell data miss many transcripts that are present
+(dropout), so the GZMB+ PRF1− group is enriched for such cells, not made up only of them. The
+heatmap gives % GZMB+ PRF1−, and its tooltip the share of all four states.</p>
+<p class="small">Two datasets hold two separate embeddings each (GSE297584: CD8 and CD4 T cells;
+GSE181710: resting and stimulated cells), shown as two panels. Static overview figure, GZMB only:
+<a href="files/main_results/figures/01_balf_atlas/multipanel_5x5_umap_heatmap_coexpr.png">PNG</a> · <a href="files/main_results/figures/01_balf_atlas/multipanel_5x5_umap_heatmap_coexpr.svg">SVG</a>. Data behind the viewer:
+<a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE296682_plot_data.csv.gz">GSE296682 UMAP</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE296682_markers.csv.gz">GSE296682 genes</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE271789_plot_data.csv.gz">GSE271789 UMAP</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE271789_markers.csv.gz">GSE271789 genes</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE252465_plot_data.csv.gz">GSE252465 UMAP</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE252465_markers.csv.gz">GSE252465 genes</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE297584_plot_data.csv.gz">GSE297584 UMAP</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE297584_markers.csv.gz">GSE297584 genes</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE181710_plot_data.csv.gz">GSE181710 UMAP</a> · <a href="downloads/supplement/tables/01_balf_atlas/atlas_viewer/GSE181710_markers.csv.gz">GSE181710 genes</a>.</p>
+
+<script src="assets/umap.js?v=d0752da0"></script>
+<script src="assets/atlas_viewer.js?v=82c6ce37"></script>
+
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Built 2026-12-07 from <code>results/</code> at commit 30ab0aa plus uncommitted changes by <code>site/build_site.py</code>.
+Code: the repository will be public on publication.</p>
+</div></footer>
+<script src="assets/site.js?v=a72aae91"></script>
+</body>
+</html>

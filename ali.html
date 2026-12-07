@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-build="20261207135120">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GzmB response · Granzyme B and airway epithelium</title>
+<link rel="stylesheet" href="assets/style.css?v=b7b9e06e">
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Granzyme B <span>and the airway epithelium</span></a>
+<nav><a href="index.html">Overview</a><a href="atlas.html">BALF atlas</a><a href="ali.html" aria-current="page">GzmB response</a><a href="profiles.html">Disease profiles</a><a href="reproducibility.html">Reproducibility</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>GzmB response in airway epithelium</h1>
+<p class="lede">Primary human bronchial epithelial cells from healthy donors were
+differentiated at an air–liquid interface, treated with extracellular granzyme B or with
+vehicle, and profiled by bulk RNA-seq. Four donors have both a treated and a control culture,
+and the comparison is paired by donor.</p>
+<div class="stats"><div class="stat"><span class="stat-n">17,143</span><span class="stat-l">genes in the test</span></div><div class="stat"><span class="stat-n">105</span><span class="stat-l">at FDR&nbsp;&lt;&nbsp;0.05</span></div><div class="stat"><span class="stat-n">28</span><span class="stat-l">up</span></div><div class="stat"><span class="stat-n">77</span><span class="stat-l">down</span></div></div>
+<figure class="narrow"><a class="fig-frame" href="files/supplement/figures/exploratory/02_de_analysis/ali_illustration.png" title="Open full size"><img src="files/supplement/figures/exploratory/02_de_analysis/ali_illustration.png" alt="Design: matched control and granzyme B-treated cultures from the same donors (n = 4)." loading="lazy"></a><figcaption>Design: matched control and granzyme B-treated cultures from the same donors (n&nbsp;=&nbsp;4). <span class="fig-links"><a href="files/supplement/figures/exploratory/02_de_analysis/ali_illustration.png">PNG</a></span></figcaption></figure>
+
+
+<h2>Methods</h2>
+<dl class="methods">
+<dt>Quantification</dt><dd>Salmon 1.10.0 against GENCODE v47 transcripts with genome decoys;
+gene-level counts with tximport.</dd>
+<dt>Differential expression</dt><dd>PyDESeq2, design <code>~ donor + condition</code>;
+log2 fold changes shrunk with apeGLM; FDR by Benjamini–Hochberg after independent
+filtering.</dd>
+<dt>Gene-set enrichment</dt><dd>GSEApy prerank on the Wald statistic, 1,000 permutations,
+gene sets of 5–500 genes: MSigDB Hallmark 2020, GO Biological Process 2023, GO Cellular
+Component 2026, GO Molecular Function 2026, KEGG 2026, each collection run separately. FDR
+is the GSEA permutation estimate within each collection, not a Benjamini–Hochberg
+adjustment. The gene-set files are in the repository, so results do not depend on the
+Enrichr web service.</dd>
+</dl>
+
+<h2>Differential expression</h2>
+<figure class="vo" id="volcano" data-meta="{&quot;padj&quot;: 0.05, &quot;lfc&quot;: 1, &quot;named&quot;: [&quot;NECTIN1&quot;, &quot;FAT2&quot;, &quot;BCAM&quot;, &quot;EGFR&quot;, &quot;EPHB6&quot;, &quot;CLDN4&quot;, &quot;EPCAM&quot;, &quot;DSG1&quot;, &quot;MUC1&quot;, &quot;KRT8&quot;, &quot;MIA&quot;, &quot;IGFBP7&quot;, &quot;MALAT1&quot;, &quot;NCF2&quot;], &quot;topN&quot;: 8}">
+<p class="fig-title">Volcano plot <span class="vo-sub">28 up and 77 down at FDR&nbsp;&lt;&nbsp;0.05</span></p>
+<div class="vo-frame"><div class="vo-plot"></div><div class="vo-legend"></div></div>
+<div class="av-tip" role="tooltip" hidden></div>
+<noscript><p><img src="files/main_results/figures/02_de_analysis/figure2b_volcano.png" alt="Volcano plot" style="max-width:100%"></p></noscript>
+<figcaption>Each point is a gene: log2 fold change (GzmB / control) against −log10 p (Wald
+test). Colours use the FDR (Benjamini–Hochberg). The FDR keeps the order of p, so the
+horizontal dashed line, at the largest p with FDR&nbsp;&lt;&nbsp;0.05, separates the
+significant genes from the rest; the vertical ones are at log2 fold change ±1. Hover a point
+for its log2 fold change, Wald statistic, FDR and p; click it to find the gene in the table
+below. The x axis is the unshrunk log2 fold change; the tooltip and the table also give the
+apeglm-shrunk value. Genes without an FDR (removed by independent filtering) are not
+shown, and a gene beyond the x axis is drawn at its edge as a triangle. Labelled: the genes
+discussed in the text and the eight with the smallest p. Static version, drawn by
+<code>plot_volcano.R</code>: <span class="fig-links"><a href="files/main_results/figures/02_de_analysis/figure2b_volcano.png">PNG</a> ·
+<a href="files/main_results/figures/02_de_analysis/figure2b_volcano.pdf">PDF</a></span>.</figcaption></figure>
+<section class="table-block"><h3>All genes</h3><p class='small'>Highlighted: FDR&nbsp;&lt;&nbsp;0.05 (Benjamini–Hochberg; <code>padj</code> in the CSV). Genes without an FDR were removed by independent filtering.</p><div class="data-table" data-key="de" data-sort="7" data-dir="asc" data-hl="7:0.05"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/02_de_analysis/DE_GzmB_vs_Control.csv">DE table (CSV)</a> · <a href="downloads/main_results/tables/02_de_analysis/gzmb_ranked.csv">Ranked list used for GSEA and WTCS (CSV)</a></p></section><script src="data/de.js"></script>
+
+<h2>Gene-set enrichment</h2>
+<figure><p class="fig-title">Top gene sets per collection</p><a class="fig-frame" href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png" title="Open the whole composite figure"><span class="fig-crop" role="img" aria-label="Top gene sets per collection" style="aspect-ratio:2035/2190;background-image:linear-gradient(#fff,#fff),url(&quot;files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png&quot;);background-size:1.966% 2.009%,200.737% 153.836%;background-position:5.614% 0.326%,0.000% 98.813%"></span></a><figcaption>Up to five gene sets with the highest and five with the lowest normalised enrichment score (NES) at FDR&nbsp;&lt;&nbsp;0.05 in each collection, with each set's first five leading-edge genes. Dark bars and bold names: the sets discussed in the text. The four panels share one NES axis.</figcaption></figure>
+<figure class="cloud-fig"><p class="fig-title">Significant gene sets, as word clouds</p><div class="tabs" role="tablist" aria-label="Gene-set collection"><button role="tab" aria-selected="true" data-tab="cloud-hallmark">Hallmark<span>21 sets</span></button><button role="tab" aria-selected="false" data-tab="cloud-go-bp">GO Biological Process<span>35 of 517 sets</span></button><button role="tab" aria-selected="false" data-tab="cloud-go-cc">GO Cellular Component<span>35 of 86 sets</span></button><button role="tab" aria-selected="false" data-tab="cloud-go-mf">GO Molecular Function<span>35 of 82 sets</span></button></div><div role="tabpanel" data-panel="cloud-hallmark"><a class="fig-frame" href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png" title="Open the whole composite figure"><span class="fig-crop" role="img" aria-label="Hallmark word cloud" style="aspect-ratio:905/855;background-image:linear-gradient(#fff,#fff),url(&quot;files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png&quot;);background-size:4.862% 5.614%,451.381% 394.035%;background-position:0.929% -2.974%,67.610% 47.335%"></span></a></div><div role="tabpanel" data-panel="cloud-go-bp" hidden><a class="fig-frame" href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png" title="Open the whole composite figure"><span class="fig-crop" role="img" aria-label="GO Biological Process word cloud" style="aspect-ratio:906/855;background-image:url(&quot;files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png&quot;);background-size:450.883% 394.035%;background-position:99.780% 47.335%"></span></a></div><div role="tabpanel" data-panel="cloud-go-cc" hidden><a class="fig-frame" href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png" title="Open the whole composite figure"><span class="fig-crop" role="img" aria-label="GO Cellular Component word cloud" style="aspect-ratio:905/874;background-image:url(&quot;files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png&quot;);background-size:451.381% 385.469%;background-position:67.610% 91.583%"></span></a></div><div role="tabpanel" data-panel="cloud-go-mf" hidden><a class="fig-frame" href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png" title="Open the whole composite figure"><span class="fig-crop" role="img" aria-label="GO Molecular Function word cloud" style="aspect-ratio:906/874;background-image:url(&quot;files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png&quot;);background-size:450.883% 385.469%;background-position:99.780% 91.583%"></span></a></div><figcaption>Pick a collection. Each cloud holds the gene sets at FDR&nbsp;&lt;&nbsp;0.05 in that collection, up to the 35 with the largest |NES|. Red: up after GzmB; blue: down. Text size follows |NES|; the sets discussed in the text are larger and darker.</figcaption></figure>
+<p class="small">The bar and word-cloud figures are panels of one composite figure, the manuscript’s Figure 2 layout: <a href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.png">PNG</a> · <a href="files/main_results/figures/02_de_analysis/multipanel_volcano_gsea_wordcloud.svg">SVG</a>.</p>
+
+<section class="table-block"><h3>Gene-set enrichment, all collections</h3><p class='small'>Grouped by collection, then by FDR; click a column header to sort the whole table by it. Highlighted: FDR&nbsp;&lt;&nbsp;0.05. FDR is the GSEA permutation estimate within each collection (<code>FDR q-val</code> in the CSV), not a Benjamini–Hochberg adjustment of p. Where no permutation reached a set's score, its p and FDR are 0; the pipeline shows these as 1/1,001 (0.000999). For the FDR that floor is above some real estimates, so those sets are listed first in each collection, by |NES|.</p><div class="data-table" data-key="gsea" data-sort="-1" data-dir="asc" data-filters="0" data-group="0" data-hl="4:0.05"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/02_de_analysis/gsea_extended_GzmB_vs_Control.csv">GSEA table (CSV)</a></p></section><script src="data/gsea.js"></script>
+<script src="assets/umap.js?v=d0752da0"></script>
+<script src="assets/volcano.js?v=1696bbe7"></script>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Built 2026-12-07 from <code>results/</code> at commit 30ab0aa plus uncommitted changes by <code>site/build_site.py</code>.
+Code: the repository will be public on publication.</p>
+</div></footer>
+<script src="assets/site.js?v=a72aae91"></script>
+</body>
+</html>

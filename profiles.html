@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-build="20261207135120">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disease profiles · Granzyme B and airway epithelium</title>
+<link rel="stylesheet" href="assets/style.css?v=b7b9e06e">
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Granzyme B <span>and the airway epithelium</span></a>
+<nav><a href="index.html">Overview</a><a href="atlas.html">BALF atlas</a><a href="ali.html">GzmB response</a><a href="profiles.html" aria-current="page">Disease profiles</a><a href="reproducibility.html">Reproducibility</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Disease epithelial profiles</h1>
+<p class="lede">We compared the GzmB signature from the airway cultures with epithelial cell
+states in three public lung single-cell cohorts: idiopathic pulmonary fibrosis (IPF), chronic
+obstructive pulmonary disease (COPD), and allergic asthma after allergen challenge.</p>
+<div class="stats"><div class="stat"><span class="stat-n">32</span><span class="stat-l">epithelial profiles</span></div><div class="stat"><span class="stat-n">13</span><span class="stat-l">connected at FDR&nbsp;&lt;&nbsp;0.05</span></div><div class="stat"><span class="stat-n">3</span><span class="stat-l">positive</span></div><div class="stat"><span class="stat-n">10</span><span class="stat-l">negative</span></div></div>
+
+
+<h2>Cohorts</h2>
+<div class="table-wrap"><table class="static"><thead><tr><th>GEO</th><th>Source</th><th>Contrast</th><th class="n">Profiles</th></tr></thead><tbody><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831">GSE136831</a></td><td>Adams et al. 2020</td><td>IPF vs control</td><td class="n">7</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE136831">GSE136831</a></td><td>Adams et al. 2020</td><td>COPD vs control</td><td class="n">7</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135893">GSE135893</a></td><td>Habermann et al. 2020</td><td>IPF vs control</td><td class="n">10</td></tr><tr><td><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193816">GSE193816</a></td><td>Alladina et al. 2023</td><td>Allergic asthma, after vs before allergen challenge</td><td class="n">8</td></tr></tbody></table></div>
+
+<h2>Method</h2>
+<dl class="methods">
+<dt>Profiles</dt><dd>For each epithelial cell type, donor-level pseudobulk counts and
+limma-voom differential expression for the contrast above.</dd>
+<dt>Query</dt><dd>The 100 genes most increased and the 100 most decreased by granzyme B in
+the airway cultures, ranked by Wald statistic.</dd>
+<dt>Score</dt><dd>Weighted connectivity score (WTCS; Subramanian et al. 2017). Each profile's
+genes are ranked by log2 fold change, enrichment scores are computed for the up and down
+halves of the query, and WTCS&nbsp;=&nbsp;(ES<sub>up</sub>&nbsp;−&nbsp;ES<sub>down</sub>)/2
+when the two have opposite signs, otherwise 0. Positive: the cell state changes in the same
+direction as GzmB-treated epithelium; negative: the opposite direction.</dd>
+<dt>Significance</dt><dd>1,000 random query sets of the same sizes; two-sided p;
+Benjamini–Hochberg FDR within each contrast.</dd>
+</dl>
+
+<h2>Connectivity</h2>
+<p>Choose a contrast. The UMAP shows the epithelial cells of that cohort; the chart beside it
+gives the WTCS of each cell type's profile. Click a cell type to pick out its cells and list its
+leading-edge genes.</p>
+<div class="av pv" id="profile-viewer" data-meta="{&quot;contrasts&quot;: [{&quot;id&quot;: &quot;GSE136831_IPF_vs_Control&quot;, &quot;geo&quot;: &quot;GSE136831&quot;, &quot;label&quot;: &quot;IPF vs control&quot;}, {&quot;id&quot;: &quot;GSE136831_COPD_vs_Control&quot;, &quot;geo&quot;: &quot;GSE136831&quot;, &quot;label&quot;: &quot;COPD vs control&quot;}, {&quot;id&quot;: &quot;GSE135893_IPF_vs_Control&quot;, &quot;geo&quot;: &quot;GSE135893&quot;, &quot;label&quot;: &quot;IPF vs control&quot;}, {&quot;id&quot;: &quot;GSE193816_AA_Pre_vs_Ag&quot;, &quot;geo&quot;: &quot;GSE193816&quot;, &quot;label&quot;: &quot;Allergic asthma&quot;}], &quot;wmax&quot;: 0.5, &quot;fdr&quot;: 0.05}">
+  <div class="tabs av-tabs" role="tablist" aria-label="Contrast"></div>
+  <div class="av-controls">
+    <div class="av-field" role="group" aria-label="Colour UMAP by">
+      <span>Colour UMAP by</span>
+      <div class="av-seg">
+        <button type="button" data-color="wtcs" aria-pressed="true">WTCS</button>
+        <button type="button" data-color="ct" aria-pressed="false">Cell type</button>
+        <button type="button" data-color="cond" aria-pressed="false">Condition</button>
+      </div>
+    </div>
+  </div>
+  <p class="av-summary" aria-live="polite"></p>
+  <div class="av-grid">
+    <section class="av-umap" aria-label="UMAP">
+      <div class="av-panels"></div>
+      <div class="av-legend"></div>
+    </section>
+    <section class="av-side" aria-label="WTCS by cell type">
+      <p class="av-heat-title">Connectivity with the GzmB signature (WTCS), by cell type</p>
+      <div class="pv-bars"></div>
+      <div class="pv-bars-legend"></div>
+    </section>
+  </div>
+  <section class="pv-le" aria-live="polite"></section>
+  <div class="av-tip" role="tooltip" hidden></div>
+  <noscript><p>The viewer needs JavaScript; the static figure below shows the same data.</p></noscript>
+</div>
+<p class="small">Cell-type labels and UMAP coordinates are those of Figure 3, from
+<code>scripts/workflow/02_analysis/04_wtcs_connectivity/umap/</code>. Cells whose label has no
+profile are grey. Static version of this figure, as in the manuscript:
+<a href="files/main_results/figures/04_wtcs/fig_gzm_vs_profiles_WTCS_multipanel_v2.png">PNG</a> · <a href="files/main_results/figures/04_wtcs/fig_gzm_vs_profiles_WTCS_multipanel_v2.svg">SVG</a>.</p>
+<script src="assets/umap.js?v=d0752da0"></script>
+<script src="assets/profiles_viewer.js?v=5732ba26"></script>
+<section class="table-block"><h3>WTCS, all profiles</h3><p class='small'>Highlighted: FDR&nbsp;&lt;&nbsp;0.05.</p><div class="data-table" data-key="wtcs" data-sort="2" data-dir="desc" data-filters="0" data-hl="6:0.05"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/04_wtcs/gzm_vs_profiles_wtcs_with_pvalues.csv">WTCS table (CSV)</a></p></section><script src="data/wtcs.js"></script>
+
+<h2>Leading-edge genes</h2>
+<figure><a class="fig-frame" href="files/main_results/figures/04_wtcs/fig_wtcs_enrichment_scatter_positive.png" title="Open full size"><img src="files/main_results/figures/04_wtcs/fig_wtcs_enrichment_scatter_positive.png" alt="The three profiles with a positive WTCS at FDR 0.05. (A–C) Running enrichment score of the up (orange) and down (blue) q" loading="lazy"></a><figcaption>The three profiles with a positive WTCS at FDR&nbsp;&lt;&nbsp;0.05. (A–C) Running enrichment score of the up (orange) and down (blue) query halves along the profile's ranked genes. (D–F) Each leading-edge gene's log2 fold change after GzmB treatment against its log2 fold change in the disease cell state. Leading-edge genes are, by definition, genes that move the same way in both, so the correlation in D–F follows from how they were chosen and is not separate evidence of similarity. <span class="fig-links"><a href="files/main_results/figures/04_wtcs/fig_wtcs_enrichment_scatter_positive.png">PNG</a> · <a href="files/main_results/figures/04_wtcs/fig_wtcs_enrichment_scatter_positive.svg">SVG</a></span></figcaption></figure>
+<section class="table-block"><h3>Leading-edge genes, all profiles</h3><div class="data-table" data-key="leading" data-sort="6" data-dir="desc" data-filters="0,3"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/04_wtcs/leading_edge_genes_ALL_profiles.csv">Leading-edge genes (CSV)</a></p></section><script src="data/leading.js"></script>
+
+<h2>Enrichment of the leading-edge genes</h2>
+<p>Over-representation (GSEApy enrich, same gene-set files as above) of each positive
+profile's leading-edge genes, split by query half. Leading-edge genes are a subset of the 200
+query genes, so enrichment against all tested genes partly reflects what the GzmB signature is
+made of. The table also gives a second analysis with the 200 query genes as background.
+FDR: Benjamini–Hochberg.</p>
+<figure><a class="fig-frame" href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_DN.png" title="Open full size"><img src="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_DN.png" alt="Down half: GO terms at FDR 0.05 in at least two of the three positive profiles; colour: −log10 FDR. Background: all gene" loading="lazy"></a><figcaption>Down half: GO terms at FDR&nbsp;&lt;&nbsp;0.05 in at least two of the three positive profiles; colour: −log10 FDR. Background: all genes tested in the airway culture comparison. <span class="fig-links"><a href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_DN.png">PNG</a> · <a href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_DN.svg">SVG</a></span></figcaption></figure>
+<figure><a class="fig-frame" href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_UP.png" title="Open full size"><img src="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_UP.png" alt="Up half: GO terms at FDR 0.05 in at least one positive profile. Same background." loading="lazy"></a><figcaption>Up half: GO terms at FDR&nbsp;&lt;&nbsp;0.05 in at least one positive profile. Same background. <span class="fig-links"><a href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_UP.png">PNG</a> · <a href="files/main_results/figures/05_enrichr/fig_enrichr_dotplot_UP.svg">SVG</a></span></figcaption></figure>
+<section class="table-block"><h3>Leading-edge genes shared between positive profiles</h3><div class="data-table" data-key="convergent" data-sort="2" data-dir="desc" data-filters="1"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/05_enrichr/convergent_leading_edge_genes.csv">Shared leading-edge genes (CSV)</a></p></section><script src="data/convergent.js"></script>
+<section class="table-block"><h3>Enrichment results, both backgrounds</h3><div class="data-table" data-key="enrichr" data-sort="7" data-dir="asc" data-filters="0,1,2" data-hl="7:0.05"><noscript><p>This table needs JavaScript. Download the CSV instead.</p></noscript></div><p class="dl">Download: <a href="downloads/main_results/tables/05_enrichr/enrichr_leading_edge_bgDEtested.csv">Background: tested genes (CSV)</a> · <a href="downloads/main_results/tables/05_enrichr/enrichr_leading_edge_bgQuery200.csv">Background: 200 query genes (CSV)</a></p></section><script src="data/enrichr.js"></script>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Built 2026-12-07 from <code>results/</code> at commit 30ab0aa plus uncommitted changes by <code>site/build_site.py</code>.
+Code: the repository will be public on publication.</p>
+</div></footer>
+<script src="assets/site.js?v=a72aae91"></script>
+</body>
+</html>

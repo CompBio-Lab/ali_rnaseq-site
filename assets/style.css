@@ -1,0 +1,410 @@
+/* Companion site for the GzmB airway epithelium study. No external fonts or
+   libraries: the site has to open offline from file:// for preview. */
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #f0eee8;
+  --text: #1c2126;
+  --muted: #5a646d;
+  --border: #dedad0;
+  --accent: #a3243b;
+  --accent-soft: #f7e6e9;
+  --link: #1d5a96;
+  --note-bg: #fff6dc;
+  --note-border: #d39e00;
+  --note-text: #4a3a00;
+  --hl: #fbeaec;
+  --code-bg: #eeece6;
+  --radius: 10px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131619;
+    --surface: #1b1f23;
+    --surface-2: #23282d;
+    --text: #e4e7ea;
+    --muted: #9aa5ae;
+    --border: #2f363c;
+    --accent: #ec7387;
+    --accent-soft: #3a2026;
+    --link: #82b6ea;
+    --note-bg: #2c2412;
+    --note-border: #b8890f;
+    --note-text: #f1dfa6;
+    --hl: #3a2228;
+    --code-bg: #23282d;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+main.wrap { padding-bottom: 64px; }
+
+a { color: var(--link); text-underline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.25; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 40px 0 12px; letter-spacing: -0.01em; }
+h2 { scroll-margin-top: 90px; font-size: 1.5rem; margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+h3 { font-size: 1.15rem; margin: 28px 0 8px; }
+
+p, dl, ul { max-width: 78ch; }
+.lede { font-size: 1.12rem; color: var(--text); max-width: 72ch; }
+.small { font-size: 0.9rem; color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); padding: 14px 16px; border-radius: var(--radius); overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 0.86rem; line-height: 1.55; }
+
+/* ── header ─────────────────────────────────────────────────────────── */
+.draft-banner {
+  background: var(--note-border); color: #1c1600; text-align: center;
+  font-size: 0.85rem; font-weight: 600; padding: 4px 16px;
+}
+.site-header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-top: 12px; padding-bottom: 12px;
+}
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
+.brand span { color: var(--text); font-weight: 500; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 0.93rem;
+  padding: 5px 10px; border-radius: 6px;
+}
+nav a:hover { color: var(--text); background: var(--surface-2); }
+nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+/* ── hero, stats, cards ─────────────────────────────────────────────── */
+.hero { padding-top: 8px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 600; color: var(--accent); margin: 40px 0 0; }
+.hero h1 { margin-top: 6px; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px; margin: 24px 0;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+}
+.stat-n { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-l { font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; color: var(--text); text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.card h3 { margin: 0 0 6px; color: var(--accent); }
+.card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+/* ── draft notes ────────────────────────────────────────────────────── */
+.note {
+  background: var(--note-bg); color: var(--note-text); border-left: 4px solid var(--note-border);
+  border-radius: 6px; padding: 10px 14px; margin: 16px 0; font-size: 0.92rem; max-width: 78ch;
+}
+.note-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-right: 6px; color: var(--note-text);
+}
+.note code { background: transparent; padding: 0; }
+
+/* ── figures ────────────────────────────────────────────────────────── */
+figure { margin: 20px 0 28px; }
+.fig-title { font-weight: 600; margin: 0 0 6px; }
+.fig-frame {
+  display: block; background: #ffffff; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; cursor: zoom-in;
+}
+.fig-frame img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; max-width: 90ch; }
+.fig-links { white-space: nowrap; margin-left: 4px; }
+.fig-links a { font-weight: 600; }
+
+/* ── tabs ───────────────────────────────────────────────────────────── */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.tabs button {
+  font: inherit; font-size: 0.9rem; cursor: pointer; text-align: left;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 8px; padding: 6px 12px; display: flex; flex-direction: column; line-height: 1.3;
+}
+.tabs button span { font-size: 0.78rem; color: var(--muted); }
+.tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tabs button[aria-selected="true"] span { color: var(--text); }
+
+/* ── tables ─────────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: none; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.hl td { background: var(--hl); }
+tr.grp td { border-top: 2px solid var(--muted); }   /* a new group (e.g. GSEA collection) */
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-weight: 600; margin-bottom: 8px; }
+
+.table-block h3 { margin-top: 32px; }
+.dt-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.dt-controls input, .dt-controls select {
+  font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.dt-controls input { min-width: 220px; flex: 1 1 220px; max-width: 360px; }
+.dt-count { font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+.data-table th { cursor: pointer; user-select: none; }
+.data-table th:hover { color: var(--accent); }
+.data-table th[aria-sort="ascending"]::after { content: " ▲"; font-size: 0.7em; }
+.data-table th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.7em; }
+.data-table .genes { max-width: 380px; color: var(--muted); }
+.data-table .wide { min-width: 220px; }
+.dt-pager { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 0.88rem; }
+.dt-pager button {
+  font: inherit; font-size: 0.85rem; padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.dt-pager button:disabled { opacity: 0.4; cursor: default; }
+.dl { font-size: 0.88rem; color: var(--muted); }
+
+/* ── methods list ───────────────────────────────────────────────────── */
+dl.methods { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 8px 20px; }
+dl.methods dt { font-weight: 600; }
+dl.methods dd { margin: 0; }
+@media (max-width: 640px) {
+  dl.methods { grid-template-columns: 1fr; gap: 2px; }
+  dl.methods dd { margin-bottom: 10px; }
+}
+
+/* ── footer ─────────────────────────────────────────────────────────── */
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); font-size: 0.85rem; color: var(--muted); }
+.site-footer p { margin: 16px 0; max-width: none; }
+figure.narrow { max-width: 680px; }
+
+/* ── atlas viewer (prototype; assets/atlas_viewer.js) ───────────────── */
+/* Plot colours are read by the script. Expression: one hue, light to dark on a
+   light surface and dark to light on a dark one, so high values always stand out. */
+:root {
+  --av-plot-bg: #ffffff;
+  --av-zero: #d4d4d4;
+  --av-faint: #ececec;
+  --av-ramp: #fcbba1,#fc8a6a,#ef3b2c,#c3161c,#67000d;
+  --av-heat-ramp: #fff5f0,#fcbba1,#fb6a4a,#cb181d,#67000d;
+  /* GZMB/PRF1 states, as in the stacked-bar figure: GZMB- PRF1-, GZMB- PRF1+, GZMB+ PRF1-, GZMB+ PRF1+ */
+  --av-q: #d4d4d4,#92c5de,#f4a582,#b2182b;
+  /* Conditions, by slot in the heatmap's column order (control first). No grey: grey
+     means "not detected" here. Okabe-Ito, ordered so no two neighbours are confusable. */
+  --av-cond: #0072B2,#D55E00,#009E73,#E69F00,#CC79A7,#56B4E9,#882255;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --av-plot-bg: #1b1f23;
+    --av-zero: #3d444a;
+    --av-faint: #262b30;
+    --av-ramp: #6e2632,#a8303f,#df4357,#f58a96,#ffd3d8;
+    --av-heat-ramp: #262b30,#5e2430,#9e2c3e,#e0475d,#ffa9b3;
+    --av-q: #3d444a,#6fa8d0,#f4a582,#ff5c74;
+    --av-cond: #3d8fd1,#e0662b,#1fae84,#c08a14,#d07bb0,#5d9cec,#c25a8e;
+  }
+}
+.av { margin: 16px 0 8px; }
+.av-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+  margin: 12px 0 4px; font-size: 0.9rem;
+}
+.av-field { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.av-field select {
+  font: inherit; padding: 5px 8px; border-radius: 6px; min-width: 7rem;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.av-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.av-seg button {
+  font: inherit; font-size: 0.88rem; padding: 5px 12px; cursor: pointer;
+  border: 0; background: var(--surface); color: var(--text);
+}
+.av-seg button + button { border-left: 1px solid var(--border); }
+.av-seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.av-gene-note { margin: 2px 0 0; min-height: 1.4em; max-width: none; }
+.av-summary { font-size: 0.92rem; margin: 8px 0 12px; min-height: 1.7em; max-width: none; }
+.av-clear {
+  font: inherit; font-size: 0.85rem; margin-left: 4px; padding: 1px 10px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--link);
+}
+/* The heatmap takes the width its columns need (up to 620px); the UMAP gets the rest.
+   Its text is contained so a long title or caption does not widen it. */
+.av-grid { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(620px); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .av-grid { grid-template-columns: minmax(0, 1fr); } }
+.av-umap, .av-heat, .av-side {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; min-width: 0;
+}
+.av-loading .av-panels, .av-loading .av-heat-grid { opacity: 0.35; transition: opacity .2s; }
+.av-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.av-panel h3 { font-family: var(--sans); font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
+.av-canvas-wrap { position: relative; }
+.av-canvas-wrap canvas { display: block; width: 100%; border-radius: 6px; cursor: crosshair; }
+.av-ring {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: none;
+  border: 2px solid var(--text); border-radius: 50%; box-shadow: 0 0 0 2px var(--surface);
+}
+.av-legend { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 10px; font-size: 0.8rem; }
+.av-legend-note { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); margin: 4px 0 0; }
+.av-chip {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.8rem;
+  padding: 2px 8px; cursor: pointer; border: 1px solid transparent; border-radius: 999px;
+  background: none; color: var(--text); text-align: left;
+}
+.av-chip:hover { border-color: var(--border); }
+.av-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.av-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.av-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 0.8rem; color: var(--muted); }
+.av-bar-col { width: 180px; }
+.av-bar { position: relative; height: 10px; border-radius: 3px; }
+.av-gate { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); }
+.av-ticks { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.av-zero-key { display: inline-flex; align-items: center; gap: 6px; }
+.av-heat-title { font-weight: 600; font-size: 0.92rem; margin: 0 0 8px; }
+.av-heat-title, .av-heat > p, .av-side > p, .av-legend-note { contain: inline-size; }
+.av-heat-scroll { overflow-x: auto; }
+.av-heat-grid {
+  display: grid; gap: 2px; font-size: 0.78rem; font-variant-numeric: tabular-nums;
+  min-width: min-content; margin-bottom: 10px;
+}
+.av-hh {
+  font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0; cursor: pointer;
+  padding: 2px 2px 4px; line-height: 1.2; text-align: center; align-self: end;
+}
+.av-hh:hover, .av-rl:hover { color: var(--accent); }
+.av-rl {
+  font: inherit; color: var(--text); background: none; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+  max-width: 11.5rem; padding: 0 4px 0 0; white-space: nowrap; overflow: hidden;
+  position: sticky; left: 0; z-index: 1; background: var(--surface);   /* stays put when the grid scrolls on phones */
+}
+.av-rl .av-t { overflow: hidden; text-overflow: ellipsis; }
+.av-hc {
+  font: inherit; min-height: 24px; min-width: 2.6rem; padding: 0 4px; border: 0; border-radius: 3px; cursor: pointer;
+  text-align: center; transition: opacity .15s;
+}
+.av-hc:hover { box-shadow: inset 0 0 0 2px var(--text); }
+.av-corner { position: sticky; left: 0; z-index: 2; background: var(--surface); }
+.av-hc.na { background: transparent; color: var(--muted); cursor: default; }
+.av-hc.na:hover { box-shadow: none; }
+.has-sel .av-hc:not(.is-sel) { opacity: 0.3; }
+.av-rl.is-sel, .av-hh.is-sel { color: var(--accent); }
+.av-hc:focus-visible, .av-rl:focus-visible, .av-hh:focus-visible, .av-chip:focus-visible, .av-seg button:focus-visible {
+  outline: 2px solid var(--link); outline-offset: 1px;
+}
+.av-tip {
+  position: fixed; z-index: 30; pointer-events: none; max-width: 300px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; font-size: 0.82rem; line-height: 1.45; box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+}
+.av-tip > div { display: flex; align-items: center; gap: 6px; }
+.av-tip-head { font-weight: 600; }
+.av-scroll-hint { margin: 0 0 6px; }
+@media (max-width: 600px) { .av-rl { max-width: 9.5rem; } }
+
+/* ── disease-profile viewer (assets/profiles_viewer.js) ─────────────── */
+/* WTCS: two hues and a grey midpoint; poles get stronger away from the surface in both modes. */
+:root { --pv-div: #2166ac,#7aaed6,#c8c8c8,#ec8d75,#b2182b; }
+@media (prefers-color-scheme: dark) { :root { --pv-div: #7cb6f2,#4b76a3,#4a5157,#b35a5f,#ff8a8a; } }
+.pv-bars {
+  display: grid; grid-template-columns: max-content minmax(140px, 1fr) max-content max-content;
+  gap: 2px 10px; font-size: 0.8rem; font-variant-numeric: tabular-nums; margin-bottom: 6px;
+}
+.pv-row {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center;
+  padding: 3px 6px; border-radius: 6px; cursor: pointer; transition: opacity .15s;
+}
+.pv-row:hover, .pv-row:focus-visible { background: var(--surface-2); }
+.pv-row:focus-visible { outline: 2px solid var(--link); outline-offset: 0; }
+.pv-row.is-sel { background: var(--accent-soft); }
+.pv-bars.has-sel .pv-row:not(.is-sel):not(.pv-head) { opacity: 0.4; }
+.pv-head { cursor: default; color: var(--muted); font-weight: 600; font-size: 0.76rem; }
+.pv-head:hover { background: none; }
+.pv-lab { display: flex; align-items: center; gap: 6px; max-width: 12rem; white-space: nowrap; overflow: hidden; }
+.pv-lab .av-t { overflow: hidden; text-overflow: ellipsis; }
+.pv-row.no-cells .pv-lab { color: var(--muted); font-style: italic; }
+.pv-axis { display: flex; justify-content: space-between; font-weight: 400; }
+.pv-track { position: relative; height: 16px; }
+.pv-track::before {
+  content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px;
+  background: var(--muted); opacity: 0.5;
+}
+.pv-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 0 3px 3px 0; }
+.pv-bar.neg { border-radius: 3px 0 0 3px; }
+.pv-bar.zero { left: calc(50% - 4px); width: 8px; top: 4px; bottom: 4px; border-radius: 50%; }
+.pv-num { text-align: right; white-space: nowrap; }
+.pv-sig { font-weight: 700; }
+.pv-le {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; margin-top: 16px;
+}
+.pv-le h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.pv-le > p { margin: 0 0 6px; max-width: 90ch; }
+.pv-le-empty { margin: 0; }
+.pv-le-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 24px; }
+.pv-le h4 { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 8px 0 6px; }
+.pv-genes { display: flex; flex-wrap: wrap; gap: 4px; }
+.pv-gene {
+  font-family: var(--mono); font-size: 0.76rem; padding: 1px 6px; border-radius: 4px;
+  background: var(--surface-2); border: 1px solid var(--border); cursor: default;
+}
+.pv-gene:hover { border-color: var(--accent); }
+.pv-gene:focus-visible { outline: 2px solid var(--link); }
+@media (max-width: 600px) {
+  .pv-bars { grid-template-columns: max-content minmax(64px, 1fr) max-content max-content; gap: 2px 6px; font-size: 0.76rem; }
+  .pv-lab { max-width: 8.5rem; }
+  .pv-row { padding: 3px 4px; }
+}
+
+/* ── figure panels cut from a composite (build_site.py crop_view) ───── */
+.fig-crop { display: block; width: 100%; background-repeat: no-repeat; }
+/* one word cloud at a time (near-square crops of the composite, 905 × 855 px) */
+.cloud-fig .tabs { margin: 4px 0 10px; }
+.cloud-fig .fig-frame { max-width: 640px; padding: 8px; }
+
+/* ── interactive volcano (assets/volcano.js) ────────────────────────── */
+/* Okabe-Ito, as plot_volcano.R; lighter steps in dark mode so points stay visible. */
+:root { --vo-ns: #c8c8c8; --vo-fc: #009e73; --vo-p: #0072b2; --vo-both: #d55e00; }
+@media (prefers-color-scheme: dark) {
+  :root { --vo-ns: #4a5157; --vo-fc: #2fbf8f; --vo-p: #56b4e9; --vo-both: #f07c3e; }
+}
+.vo { max-width: 780px; }
+.vo-sub { font-weight: 400; color: var(--muted); font-size: 0.88rem; margin-left: 6px; }
+.vo-frame {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 12px 8px;
+}
+.vo-plot { position: relative; }
+.vo-plot canvas { display: block; }
+.vo-plot svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.vo-axis { stroke: var(--muted); stroke-width: 1; }
+.vo-cut { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; }
+.vo-tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.vo-title { fill: var(--text); font-size: 12px; }
+.vo-leader { stroke: var(--muted); stroke-width: 0.8; }
+.vo-label-box { fill: var(--surface); stroke: var(--text); stroke-width: 0.7; opacity: 0.95; }
+.vo-label { fill: var(--text); font-size: 12px; font-style: italic; }
+.vo-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-build="20261207135120">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproducibility · Granzyme B and airway epithelium</title>
+<link rel="stylesheet" href="assets/style.css?v=b7b9e06e">
+</head>
+<body>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Granzyme B <span>and the airway epithelium</span></a>
+<nav><a href="index.html">Overview</a><a href="atlas.html">BALF atlas</a><a href="ali.html">GzmB response</a><a href="profiles.html">Disease profiles</a><a href="reproducibility.html" aria-current="page">Reproducibility</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Reproducibility</h1>
+<p class="lede">The analysis runs in two Docker images. One quantifies the RNA-seq reads
+(Salmon and tximport); the other runs every analysis on this site. Every package version in
+both images is fixed, and each build compares what it installed with a lock file and stops on
+any difference.</p>
+
+<h2>Run it</h2>
+<p>The code repository will be public on publication. These are the commands it runs.</p>
+<pre><code>git clone https://github.com/CompBio-Lab/ali_rnaseq
+cd ali_rnaseq
+
+# FASTQ to figures, into runs/my-run/
+docker compose up --build --abort-on-container-failure
+
+# From the published count matrix and frozen disease DE tables, no GEO downloads
+SKIP_DOWNLOAD=1 docker compose up analysis
+
+# JupyterLab with one notebook per stage
+docker compose up notebook</code></pre>
+<p>The repository README covers the reference files, run directories and per-stage commands.</p>
+
+
+<h2>Software</h2>
+<div class="table-wrap"><table class="static"><thead><tr><th>Image</th><th>What is fixed, and where it comes from</th></tr></thead><tbody><tr><td><strong>Analysis</strong><br><code>gzmb-epithelial-analysis</code></td><td>Base image <code>rocker/r2u:24.04@sha256:dc2a96c3b368…</code>, pinned by digest (R 4.6.1).<br>204 R packages: CRAN and Bioconductor 3.23 from Posit Package Manager's 2026-09-16 snapshot.<br>141 Python packages from PyPI, each checked by sha256.<br>34 Ubuntu packages from snapshot.ubuntu.com at 20260917T022000Z; 327 Ubuntu packages in the finished image, all checked.</td></tr><tr><td><strong>Quantification</strong><br><code>gzmb-ali-quant</code></td><td>Base image <code>python:3.11-slim@sha256:4e3c004985e2…</code>, pinned by digest.<br>Salmon 1.10.0 binary, checked by sha256.<br>27 Debian packages at exact versions; 10 Python packages, each checked by sha256.</td></tr></tbody></table></div>
+<p>Library versions change results here: one gene sits on DESeq2's dispersion-outlier
+threshold, and its FDR moves from 2.4e-7 to 0.46 between library versions. Results are only
+reported from these images.</p>
+
+
+<h2>What a rebuild should reproduce</h2>
+<p>Salmon is not bit-for-bit reproducible, so a rebuild matches within tolerances rather than
+exactly: at least 99.8&thinsp;% identical cells in the count matrix, and 102–105
+differentially expressed genes. Every checkpoint, with its tolerance, is in
+<code>docs/checkpoints.md</code> in the repository.</p>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Built 2026-12-07 from <code>results/</code> at commit 30ab0aa plus uncommitted changes by <code>site/build_site.py</code>.
+Code: the repository will be public on publication.</p>
+</div></footer>
+<script src="assets/site.js?v=a72aae91"></script>
+</body>
+</html>
